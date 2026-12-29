@@ -1,0 +1,766 @@
+/* =========================================
+   HEADER — MENU HAMBURGER
+   ========================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+.menu-toggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+
+
+.settings-icon {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    display: block;
+    transition: transform 250ms ease;
+    filter: invert(100%);
+}
+
+.menu-toggle:hover .settings-icon {
+    transform: rotate(30deg);
+}
+
+
+/* =========================================
+   PARAMÈTRES — FOND ET PANNEAU LATÉRAL
+   ========================================= */
+
+.settings-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(19, 28, 46, .28);
+    opacity: 0;
+    transition: opacity 220ms ease;
+}
+
+.settings-backdrop.is-visible {
+    opacity: 1;
+}
+
+.settings-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1001;
+
+    width: min(440px, 100%);
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--clic-white);
+    border-left: 1px solid var(--clic-border);
+
+    transform: translateX(100%);
+    transition: transform 300ms cubic-bezier(.22, .61, .36, 1);
+
+    overflow: hidden;
+    box-shadow: -12px 0 35px rgba(19, 28, 46, .08);
+}
+
+.settings-drawer.is-open {
+    transform: translateX(0);
+}
+
+body.settings-open {
+    overflow: hidden;
+}
+
+
+/* =========================================
+   EN-TÊTE DES PARAMÈTRES
+   ========================================= */
+
+.settings-header {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 25px;
+    border-bottom: 1px solid var(--clic-border);
+}
+
+.settings-eyebrow {
+    margin: 0 0 5px;
+    color: var(--clic-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .13em;
+}
+
+.settings-header h2 {
+    margin: 0;
+    color: var(--clic-navy);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+}
+
+.settings-close {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--clic-border);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--clic-navy);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.settings-close:hover {
+    background: var(--clic-soft);
+    border-color: var(--clic-navy);
+}
+
+
+/* =========================================
+   IDENTITÉ DU COMPTE
+   ========================================= */
+
+.settings-account {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin: 18px 25px;
+    padding: 15px;
+    border: 1px solid var(--clic-border);
+    border-radius: 12px;
+}
+
+.settings-avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--clic-navy);
+    color: #fff;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.settings-account-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-account-info strong {
+    color: var(--clic-navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-account-info span {
+    color: var(--clic-muted);
+    font-size: 10px;
+}
+
+
+/* =========================================
+   CONTENU DÉFILANT
+   ========================================= */
+
+.settings-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 25px 30px;
+}
+
+.settings-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.settings-content::-webkit-scrollbar-thumb {
+    background: #D9DEE5;
+    border-radius: 4px;
+}
+
+.settings-group {
+    margin-bottom: 25px;
+}
+
+.settings-group h3 {
+    margin: 0 0 11px;
+    color: var(--clic-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.settings-block {
+    padding: 15px 0;
+    border-top: 1px solid var(--clic-border);
+}
+
+.settings-item-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.settings-item-heading strong {
+    color: var(--clic-navy);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.settings-item-heading p {
+    margin: 4px 0 0;
+    color: var(--clic-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.settings-status {
+    flex: 0 0 auto;
+    color: #7A8493;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   INFORMATIONS DU PROFIL
+   ========================================= */
+
+.settings-profile-data {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+}
+
+.settings-profile-data > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-profile-data dt {
+    color: var(--clic-muted);
+    font-size: 10px;
+}
+
+.settings-profile-data dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--clic-navy);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.settings-profile-data dd small {
+    color: var(--clic-muted);
+    font-size: 9px;
+    font-weight: 400;
+}
+
+.settings-notice {
+    margin: 12px 0 0;
+    color: var(--clic-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   ACTIONS ET OPTIONS
+   ========================================= */
+
+.settings-action {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--clic-border);
+    background: transparent;
+    color: var(--clic-navy);
+
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.settings-action span {
+    color: #939BA7;
+    font-size: 9px;
+    font-weight: 400;
+}
+
+.settings-action:disabled {
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+.settings-preference-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--clic-border);
+}
+
+.settings-preference-row span {
+    color: var(--clic-muted);
+    font-size: 11px;
+}
+
+.settings-preference-row strong {
+    color: var(--clic-navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   NOTIFICATIONS
+   ========================================= */
+
+.settings-switch-row {
+    min-height: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--clic-border);
+}
+
+.settings-switch-row > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--clic-navy);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.settings-switch-row small {
+    color: var(--clic-muted);
+    font-size: 9px;
+    font-weight: 400;
+}
+
+.settings-switch-row input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--clic-navy);
+}
+
+
+/* =========================================
+   MES NUMÉROS
+   ========================================= */
+
+.settings-beneficiaries-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-empty {
+    margin: 0;
+    padding: 14px 0;
+    color: var(--clic-muted);
+    font-size: 11px;
+}
+
+.settings-beneficiary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--clic-border);
+}
+
+.settings-beneficiary-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-beneficiary-info strong {
+    color: var(--clic-navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.settings-beneficiary-info span {
+    color: var(--clic-muted);
+    font-size: 10px;
+}
+
+.settings-beneficiary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.settings-beneficiary-actions button {
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--clic-muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.settings-beneficiary-actions button:hover {
+    color: var(--clic-navy);
+}
+
+.settings-beneficiary-actions button.is-favorite {
+    color: var(--clic-navy);
+}
+
+.settings-add-btn {
+    margin-top: 13px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--clic-navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.settings-beneficiary-form {
+    margin-top: 15px;
+    padding: 14px;
+    border: 1px solid var(--clic-border);
+    border-radius: 10px;
+}
+
+.settings-beneficiary-form label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--clic-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.settings-beneficiary-form input {
+    margin-bottom: 12px;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid var(--clic-border);
+    border-radius: 8px;
+    color: var(--clic-navy);
+    background: #fff;
+    font-size: 12px;
+}
+
+.settings-form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.settings-save-btn,
+.settings-cancel-btn {
+    min-height: 37px;
+    padding: 9px 13px;
+    border: 1px solid var(--clic-navy);
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.settings-save-btn {
+    color: #fff;
+    background: var(--clic-navy);
+}
+
+.settings-cancel-btn {
+    color: var(--clic-navy);
+    background: #fff;
+}
+
+.settings-feedback {
+    margin: 9px 0 0;
+    color: var(--clic-error);
+    font-size: 10px;
+}
+
+
+/* =========================================
+   DÉCONNEXION
+   ========================================= */
+
+.settings-logout {
+    padding-top: 15px;
+    border-top: 1px solid var(--clic-border);
+    text-align: center;
+}
+
+.settings-logout button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 15px;
+    border: 1px solid #E7CACA;
+    border-radius: 8px;
+    background: #fff;
+    color: #9B3434;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.settings-logout button:hover:not(:disabled) {
+    border-color: #B85A5A;
+    background: #FFF7F7;
+    color: #842A2A;
+}
+
+.settings-logout button:focus-visible {
+    outline: 2px solid var(--clic-navy);
+    outline-offset: 3px;
+}
+
+.settings-logout button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.settings-logout p {
+    margin: 7px 0 0;
+    color: var(--clic-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.settings-logout p.is-error {
+    color: var(--clic-error);
+}
+
+.settings-logout p.is-success {
+    color: #167A4A;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 640px) {
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .settings-header {
+        padding: 18px 18px;
+    }
+
+    .settings-account {
+        margin: 15px 18px;
+    }
+
+    .settings-content {
+        padding: 0 18px 25px;
+    }
+
+    .settings-drawer {
+        width: 100%;
+        border-left: 0;
+    }
+
+}
+
+/* =========================================
+   ÉDITION DU PROFIL — BOUTON CRAYON ET FORMULAIRE
+   ========================================= */
+
+.settings-profile-heading {
+    align-items: center;
+}
+
+.settings-profile-heading-copy {
+    min-width: 0;
+}
+
+.settings-edit-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--clic-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--clic-navy);
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.settings-edit-icon span {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    line-height: 1;
+    transform: translateY(-1px);
+}
+
+.settings-edit-icon:hover {
+    background: var(--clic-soft);
+    border-color: var(--clic-navy);
+}
+
+.settings-edit-icon:active {
+    transform: translateY(1px);
+}
+
+.settings-edit-icon:focus-visible,
+.settings-profile-form input:focus-visible {
+    outline: 2px solid var(--clic-navy);
+    outline-offset: 2px;
+}
+
+.settings-edit-icon[hidden] {
+    display: none !important;
+}
+
+.settings-profile-form {
+    display: grid;
+    gap: 13px;
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid var(--clic-border);
+    border-radius: 10px;
+    background: #FAFBFC;
+}
+
+.settings-profile-form[hidden] {
+    display: none !important;
+}
+
+.settings-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.settings-profile-field {
+    min-width: 0;
+}
+
+.settings-profile-field-full {
+    grid-column: 1 / -1;
+}
+
+.settings-profile-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--clic-muted);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.settings-profile-field input {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid var(--clic-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--clic-navy);
+    font: inherit;
+    font-size: 12px;
+}
+
+.settings-profile-field input:focus {
+    border-color: var(--clic-navy);
+}
+
+.settings-profile-field small {
+    display: block;
+    margin-top: 6px;
+    color: var(--clic-muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.settings-profile-form .settings-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.settings-profile-form .settings-feedback {
+    margin: 0;
+    min-height: 0;
+}
+
+.settings-profile-form .settings-feedback:empty {
+    display: none;
+}
+
+.settings-profile-form .settings-feedback.is-success {
+    color: #167A4A;
+}
+
+.settings-profile-form .settings-feedback.is-error {
+    color: var(--clic-error);
+}
+
+@media (max-width: 420px) {
+    .settings-profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-profile-field-full {
+        grid-column: auto;
+    }
+}
+

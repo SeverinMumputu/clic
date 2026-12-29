@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1220">
+    <meta name="description" content="CLIC — Achetez votre crédit et vos forfaits téléphoniques simplement.">
+    <title>CLIC — Rechargement téléphonique</title>
+
+    <!-- Tailwind est conservé pour rester compatible avec le projet existant. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_2.css">
+    <!-- Direction artistique premium CLIC : dégradé bleu profond / bleu principal -->
+    <link rel="stylesheet" href="theme-premium.css">
+    <link rel="stylesheet" href="abonnements.css">
+</head>
+<body>
+    <div class="site-shell">
+    <header class="site-header">
+    <a class="brand-link" href="#top" aria-label="CLIC — Accueil">
+        <img
+            class="brand-logo"
+            src="LOGO_BLANC.png"
+            alt="CLIC">
+    </a>
+
+    <div class="header-actions">
+        
+<button
+    type="button"
+    id="menu-toggle"
+    class="menu-toggle"
+    aria-label="Ouvrir les paramètres"
+    aria-controls="settings-drawer"
+    aria-expanded="false">
+
+    <img
+        src="gear.png"
+        alt=""
+        class="settings-icon">
+
+</button>
+
+    </div>
+</header>
+
+<!-- FOND DU MENU -->
+<div id="settings-backdrop" class="settings-backdrop" hidden></div>
+
+<!-- ESPACE PARAMÈTRES -->
+<aside
+    id="settings-drawer"
+    class="settings-drawer"
+    aria-label="Paramètres CLIC"
+    aria-hidden="true"
+    inert>
+
+    <div class="settings-header">
+        <div>
+            <p class="settings-eyebrow">ESPACE PERSONNEL</p>
+            <h2>Paramètres</h2>
+        </div>
+
+        <button
+            type="button"
+            id="settings-close"
+            class="settings-close"
+            aria-label="Fermer les paramètres">
+            &times;
+        </button>
+    </div>
+
+    <!-- IDENTITÉ DU COMPTE -->
+    <div class="settings-account">
+        <div class="settings-avatar" aria-hidden="true">C</div>
+
+        <div class="settings-account-info">
+            <strong id="settings-user-name">Compte CLIC</strong>
+            <span id="settings-account-status">Connexion requise</span>
+        </div>
+    </div>
+
+    <div class="settings-content">
+
+        <!-- 1. COMPTE -->
+        <section class="settings-group">
+            <h3>Compte</h3>
+
+            <div class="settings-block">
+                <div class="settings-item-heading settings-profile-heading">
+                    <div class="settings-profile-heading-copy">
+                        <strong>Informations personnelles</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="settings-edit-profile"
+                        class="settings-edit-icon"
+                        aria-label="Modifier les informations personnelles"
+                        aria-controls="settings-profile-form"
+                        aria-expanded="false"
+                        title="Modifier le profil">
+                        <span aria-hidden="true">&#9998;</span>
+                    </button>
+                </div>
+
+                <dl class="settings-profile-data">
+                    <div>
+                        <dt>Nom et prénom</dt>
+                        <dd id="settings-profile-name">Non renseigné</dd>
+                    </div>
+
+                    <div>
+                        <dt>Téléphone</dt>
+                        <dd>
+                            <span id="settings-profile-phone">Non renseigné</span>
+                            <small id="settings-phone-verification">À renseigner</small>
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt>Adresse e-mail</dt>
+                        <dd>
+                            <span id="settings-profile-email">Non renseignée</span>
+                            <small id="settings-email-verification"></small>
+                        </dd>
+                    </div>
+                </dl>
+
+                <form id="settings-profile-form" class="settings-profile-form" hidden>
+                    <div class="settings-profile-form-grid">
+                        <div class="settings-profile-field">
+                            <label for="settings-profile-first-name">Prénom</label>
+                            <input
+                                type="text"
+                                id="settings-profile-first-name"
+                                name="firstName"
+                                maxlength="100"
+                                autocomplete="given-name"
+                                placeholder="Votre prénom">
+                        </div>
+
+                        <div class="settings-profile-field">
+                            <label for="settings-profile-last-name">Nom</label>
+                            <input
+                                type="text"
+                                id="settings-profile-last-name"
+                                name="lastName"
+                                maxlength="100"
+                                autocomplete="family-name"
+                                placeholder="Votre nom">
+                        </div>
+
+                        <div class="settings-profile-field settings-profile-field-full">
+                            <label for="settings-profile-phone-input">Numéro de téléphone</label>
+                            <input
+                                type="tel"
+                                id="settings-profile-phone-input"
+                                name="phone"
+                                inputmode="tel"
+                                autocomplete="tel"
+                                maxlength="16"
+                                placeholder="0812345678">
+                            <small>Format accepté : 0812345678 ou +243812345678. Ce numéro est enregistré dans votre profil CLIC et n'est pas vérifié par Google.</small>
+                        </div>
+                    </div>
+
+                    <div class="settings-form-actions">
+                        <button type="submit" class="settings-save-btn">Enregistrer</button>
+                        <button type="button" id="settings-profile-cancel" class="settings-cancel-btn">Annuler</button>
+                    </div>
+
+                    <p id="settings-profile-feedback" class="settings-feedback" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="settings-notice">
+                    L'adresse e-mail et l'authentification restent gérées par Google.
+                    Le prénom, le nom et le numéro de téléphone peuvent être modifiés dans CLIC.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. MES NUMÉROS -->
+        <section class="settings-group">
+            <h3>Mes numéros</h3>
+
+            <div class="settings-block">
+                <div class="settings-item-heading">
+                    <div>
+                        <strong>Mes bénéficiaires</strong>
+                        <p>Gérer les numéros utilisés pour les recharges</p>
+                    </div>
+                </div>
+
+                <div
+                    id="settings-beneficiaries-list"
+                    class="settings-beneficiaries-list">
+                    <p class="settings-empty">
+                        Aucun numéro enregistré.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="settings-add-beneficiary"
+                    class="settings-add-btn">
+                    + Ajouter un numéro
+                </button>
+
+                <form
+                    id="settings-beneficiary-form"
+                    class="settings-beneficiary-form"
+                    hidden>
+
+                    <label for="settings-beneficiary-name">
+                        Nom du bénéficiaire
+                    </label>
+
+                    <input
+                        type="text"
+                        id="settings-beneficiary-name"
+                        maxlength="40"
+                        placeholder="Ex. : Maman">
+
+                    <label for="settings-beneficiary-phone">
+                        Numéro de téléphone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="settings-beneficiary-phone"
+                        inputmode="tel"
+                        placeholder="0812345678">
+
+                    <div class="settings-form-actions">
+                        <button type="submit" class="settings-save-btn">
+                            Enregistrer
+                        </button>
+
+                        <button
+                            type="button"
+                            id="settings-cancel-beneficiary"
+                            class="settings-cancel-btn">
+                            Annuler
+                        </button>
+                    </div>
+
+                    <p id="settings-beneficiary-feedback" class="settings-feedback" aria-live="polite"></p>
+                </form>
+
+    <p class="settings-notice">
+        Vos bénéficiaires sont enregistrés dans votre compte CLIC et restent
+        accessibles lorsque vous vous connectez depuis un autre appareil.
+    </p>
+            </div>
+        </section>
+
+                <!-- 4. ABONNEMENT -->
+        <section class="settings-group">
+            <h3>Mon abonnement</h3>
+
+            <div class="settings-block subscription-settings">
+                <div class="settings-item-heading">
+                    <div>
+                        <strong>PEPELE / SELEKELE</strong>
+                        <p>Profitez des achats multiples pendant la période de validité.</p>
+                    </div>
+                </div>
+
+                <div id="subscription-current" class="subscription-current" aria-live="polite">
+                    <p class="subscription-current-empty">Chargement de votre abonnement…</p>
+                </div>
+
+                <div class="subscription-plan-intro">
+                    <strong>Choisir une formule</strong>
+                    <p>La durée commence uniquement après confirmation du paiement.</p>
+                </div>
+                <div id="subscription-plans" class="subscription-plans" aria-live="polite">
+                    <p class="subscription-unavailable">Chargement des formules…</p>
+                </div>
+
+                <p id="subscription-feedback" class="subscription-feedback" role="status" aria-live="polite" hidden></p>
+
+                <div class="subscription-history-wrap">
+                    <strong>Historique des abonnements</strong>
+                    <div id="subscription-history" class="subscription-history">
+                        <p class="subscription-history-empty">Aucun historique à afficher.</p>
+                    </div>
+                </div>
+
+                <p class="settings-notice">
+                    Une souscription reste inactive tant que le paiement n'a pas été confirmé par un prestataire agréé.
+                    Le paiement en ligne sera disponible après raccordement de son API.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. NOTIFICATIONS -->
+        <section class="settings-group">
+            <h3>Préférences</h3>
+
+            <div class="settings-block">
+                <div class="settings-item-heading">
+                    <div>
+                        <strong>Notifications</strong>
+                        <p>Gérer vos alertes</p>
+                    </div>
+                </div>
+
+                <label class="settings-switch-row">
+                    <span>
+                        Confirmation des recharges
+                        <small>Suivi des opérations réussies</small>
+                    </span>
+                    <input type="checkbox" checked disabled>
+                </label>
+
+                <label class="settings-switch-row">
+                    <span>
+                        Échec ou vérification
+                        <small>Informations sur les opérations</small>
+                    </span>
+                    <input type="checkbox" checked disabled>
+                </label>
+
+                <label class="settings-switch-row">
+                    <span>
+                        Informations commerciales
+                        <small>Actualités et offres de CLIC</small>
+                    </span>
+                    <input type="checkbox" disabled>
+                </label>
+
+                <p class="settings-notice">
+                    Les préférences de notifications seront activables lorsque
+                    le service de notification sera connecté.
+                </p>
+            </div>
+
+            <div class="settings-block">
+                <div class="settings-item-heading">
+                    <div>
+                        <strong>Langue et affichage</strong>
+                        <p>Personnaliser votre expérience</p>
+                    </div>
+                </div>
+
+                <div class="settings-preference-row">
+                    <span>Langue</span>
+                    <strong>Français</strong>
+                </div>
+
+                <div class="settings-preference-row">
+                    <span>Apparence</span>
+                    <strong>Clair</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ASSISTANCE -->
+        <section class="settings-group">
+            <h3>Assistance et informations</h3>
+
+            <div class="settings-block">
+                <button type="button" class="settings-action" disabled>
+                    Centre d'aide
+                    <span>À connecter</span>
+                </button>
+
+                <button type="button" class="settings-action" disabled>
+                    Assistance WhatsApp
+                    <span>À configurer</span>
+                </button>
+
+                <button type="button" class="settings-action" disabled>
+                    Conditions générales
+                    <span>Document à intégrer</span>
+                </button>
+
+                <button type="button" class="settings-action" disabled>
+                    Politique de confidentialité
+                    <span>Document à intégrer</span>
+                </button>
+
+                <div class="settings-preference-row">
+                    <span>Application</span>
+                    <strong>CLIC V1</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- DÉCONNEXION -->
+        <div class="settings-logout">
+            <button type="button" id="settings-logout-btn" class="settings-logout-btn">
+                Se déconnecter
+            </button>
+            <p id="settings-logout-feedback" role="status" aria-live="polite">
+                Fermer votre session CLIC sur cet appareil.
+            </p>
+        </div>
+
+    </div>
+</aside>
+
+        <main id="top" class="main-content">
+            <section class="recharge-panel" aria-label="Parcours de rechargement">
+             
+
+                <!-- CONTENEUR DU PARCOURS HORIZONTAL -->
+                <div id="steps-viewport" class="steps-viewport">
+
+                <div id="steps-track" class="steps-track">
+
+                <!-- ÉTAPE 1 : Sélection du réseau -->
+                <section id="step1-network" class="step-section" aria-labelledby="network-title">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="network-title">Choisissez votre réseau</h2>
+                            <p class="section-description">Sélectionnez l'opérateur du numéro à recharger.</p>
+                        </div>
+                    </div>
+
+                  <div class="network-grid">
+                        <button type="button" data-network="vodacom" class="network-btn" aria-pressed="false">
+                            
+                                <img class="network-logo-image" src="vodacom-logo_brandlogos.net_4uzfe.png" alt="" loading="eager" decoding="async">
+                            
+                          <!-- <span class="network-name">Vodacom</span> --> 
+                        </button>
+                        
+                        <button type="button" data-network="airtel" class="network-btn" aria-pressed="false">
+                            
+                                <img class="network-logo-image" src="LOGO_AIRTEL.png" alt="" loading="eager" decoding="async">
+                          
+                            <!-- <span class="network-name">Airtel</span> -->
+                        </button>
+
+                        <button type="button" data-network="orange" class="network-btn" aria-pressed="false">
+                           
+                                <img class="network-logo-image" src="Orange-logo.png" alt="" loading="eager" decoding="async">
+                            
+                             <!--<span class="network-name">Orange</span> -->
+                        </button>
+
+                     <button type="button" data-network="africell" class="network-btn" aria-pressed="false">
+                          
+                                <img class="network-logo-image" src="AFRICELL.png" alt="" loading="eager" decoding="async">
+                           
+                          <!--<span class="network-name">Africell</span> -->
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ÉTAPE 2 : Type de rechargement -->
+                <section id="step2-type" class="step-container" aria-labelledby="type-title" aria-hidden="true">
+                    <br><br>
+
+                    <div class="step-heading-row">
+                        <div>
+                            <h2 id="type-title">Quel service souhaitez-vous recharger ?</h2>
+                            <p class="section-description">Réseau sélectionné : <strong id="selected-network-badge">—</strong></p>
+                        </div>
+                       
+                    </div>
+
+                    <div class="type-grid">
+                        <button type="button" data-type="credit" class="type-btn" aria-pressed="false">
+                            <span class="type-title">Crédit classique</span>
+                            <span class="type-description">Recharge de crédit téléphonique</span>
+                        </button>
+                        <button type="button" data-type="internet" class="type-btn" aria-pressed="false">
+                            <span class="type-title">Forfaits Internet</span>
+                            <span class="type-description">Volumes Internet et données</span>
+                        </button>
+                        <button type="button" data-type="minutes" class="type-btn" aria-pressed="false">
+                            <span class="type-title">Forfaits d'appels</span>
+                            <span class="type-description">Minutes de communication</span>
+                        </button>
+                        <button type="button" data-type="sms" class="type-btn" aria-pressed="false">
+                            <span class="type-title">Forfaits SMS</span>
+                            <span class="type-description">Packs de messages</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Chargement des offres -->
+                <div id="step3-loader" class="loader-state" hidden aria-live="polite">
+                    <span class="loader-spinner" aria-hidden="true"></span>
+                    <p>Chargement des offres disponibles…</p>
+                </div>
+
+                <!-- ÉTAPE 3 : Affichage des offres -->
+                <section id="step4-offers" class="step-container" aria-labelledby="offers-title" aria-hidden="true">
+                    <br><br>
+                    <div class="step-heading-row">
+                        <div>
+                            <h2 id="offers-title">Sélectionnez une offre</h2>
+                            <p class="section-description">Choisissez l'offre qui correspond à votre besoin.</p>
+                        </div>
+                    </div>
+                    <div id="offers-grid" class="offers-grid" aria-live="polite"></div>
+                </section>
+
+                <!-- ÉTAPE 4 : Bénéficiaire et validation -->
+                <section id="step5-checkout" class="step-container" aria-labelledby="checkout-title" aria-hidden="true">
+                    <br><br>
+                    <div class="step-heading-row">
+                        <div>
+                            <p class="step-kicker">DESTINATAIRE ET VALIDATION</p>
+                            <h2 id="checkout-title">À quel numéro envoyer la recharge ?</h2>
+                            <p class="section-description">Vous pouvez recharger votre numéro ou celui d'un proche.</p>
+                        </div>
+                    </div>
+
+                    <div class="order-summary">
+                        <div>
+                            <span class="summary-label">Offre sélectionnée</span>
+                            <strong id="summary-title">—</strong>
+                        </div>
+                        <div class="summary-price-wrap">
+                            <span class="summary-label">Montant</span>
+                            <strong id="summary-price">—</strong>
+                        </div>
+                    </div>
+
+                    <p id="purchase-policy-feedback" class="purchase-policy" role="status" aria-live="polite" hidden></p>
+
+                    <form id="rechargeForm" class="checkout-form" novalidate>
+                        <fieldset class="recipient-fieldset">
+                            <legend>Choix du destinataire</legend>
+                            <div class="recipient-mode-grid">
+                                <button type="button" id="recipient-self" class="recipient-mode-btn" aria-pressed="false">
+                                    <span>Pour moi</span>
+                                    <small>Utiliser mon numéro de compte</small>
+                                </button>
+                                <button type="button" id="recipient-other" class="recipient-mode-btn is-selected" aria-pressed="true">
+                                    <span>Autre numéro</span>
+                                    <small>Recharger un proche</small>
+                                </button>
+                            </div>
+                            <p id="self-number-message" class="inline-notice" hidden></p>
+                        </fieldset>
+
+                        <div id="other-recipient-fields" class="recipient-fields">
+                            <div class="field-heading-row">
+                                <label for="phone">Numéro à recharger</label>
+                                <button type="button" id="contact-picker-btn" class="text-action" hidden>Choisir un contact</button>
+                            </div>
+                            
+                            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Ex. : 0812345678" aria-describedby="phone-feedback">
+                            <p class="field-hint">Format accepté : 0812345678 ou +243812345678.</p>
+                            <div class="phone-feedback-row">
+                                <span id="phone-check-icon" class="validation-icon success-icon" hidden aria-hidden="true">✓</span>
+                                <span id="phone-error-icon" class="validation-icon error-icon" hidden aria-hidden="true">!</span>
+                                <p id="phone-feedback" class="phone-feedback" aria-live="polite">Entrez le numéro correspondant au réseau sélectionné.</p>
+                            </div>
+
+                            <div class="saved-beneficiary-block">
+                                <label for="saved-beneficiaries">Numéros enregistrés</label>
+                                <div class="saved-controls">
+                                    <select id="saved-beneficiaries" aria-label="Choisir un numéro enregistré">
+                                        <option value="">Choisir un numéro enregistré</option>
+                                    </select>
+                                    <button type="button" id="delete-saved-beneficiary" class="secondary-btn" disabled>Supprimer</button>
+                                </div>
+                                  <p
+        id="saved-beneficiaries-feedback"
+        class="field-hint"
+        role="status"
+        aria-live="polite">
+        Les numéros enregistrés dans votre compte CLIC seront affichés ici.
+    </p>
+                            </div>
+
+                            <div class="save-beneficiary-block">
+                                
+                                <div id="beneficiary-name-wrap" class="beneficiary-name-wrap" hidden>
+                                    <label for="beneficiary-name">Nom du bénéficiaire</label>
+                                    <input type="text" id="beneficiary-name" maxlength="40" placeholder="Ex. : Maman, Papa…">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="checkout-actions" id="submit-container">
+                            <button type="submit" id="submit-btn" class="primary-btn">Recharger maintenant</button>
+                        </div>
+                    </form>
+                </section>
+
+                <div id="status" class="status-message" role="status" aria-live="polite" hidden></div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span class="slogan">La même qualité, c'est juste le prix qui baisse.</span>
+            <a href="#">Tout savoir sur CLIC</a>
+            <span>© 2026 CLIC. Tous droits réservés.</span>
+        </footer>
+    </div>
+
+    <!-- Configuration commune : doit être chargée en premier -->
+<script src="clic-config.js" defer></script>
+
+<!-- Logique du parcours de commande -->
+<script src="app.js" defer></script>
+
+<!-- Gestion des paramètres -->
+<script src="parametres.js" defer></script>
+
+<!-- Vérification de la session utilisateur -->
+<script src="session.js" defer></script>
+
+<!-- Gestion des abonnements et des règles de vente unique -->
+<script src="abonnements-client.js" defer></script>
+</body>
+</html>

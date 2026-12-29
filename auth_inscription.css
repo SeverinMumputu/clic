@@ -1,0 +1,536 @@
+
+:root {
+    --clic-ink: #131C2E;
+    --clic-muted: #687386;
+    --clic-line: #E5E9EF;
+    --clic-paper: #FFFFFF;
+    --clic-error: #A83232;
+    --clic-success: #176B45;
+
+    --auth-navy: #0B1220;
+    --auth-blue: #2563EB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.auth-page {
+    margin: 0;
+    color: var(--clic-ink);
+    font-family: Inter, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+
+    background-color: var(--auth-navy);
+
+    background-image:
+        radial-gradient(
+            ellipse at 88% 8%,
+            rgba(37, 99, 235, .32) 0%,
+            rgba(37, 99, 235, 0) 35%
+        ),
+        linear-gradient(
+            132deg,
+            #0B1220 60%,
+            #2563EB 100%
+        );
+}
+
+.auth-shell {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+
+/* =====================================================
+   EN-TÊTE
+===================================================== */
+
+.auth-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+
+    width: 100%;
+    min-height: 88px;
+
+    padding: 0 clamp(24px, 5vw, 80px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.auth-brand img {
+    display: block;
+
+    width: 130px;
+    max-height: 130px;
+
+    object-fit: contain;
+
+   
+}
+
+.auth-header-link {
+    color: rgba(255, 255, 255, .94);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color .2s ease;
+}
+
+.auth-header-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   STRUCTURE PRINCIPALE
+===================================================== */
+
+.auth-main {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(390px, .95fr);
+
+    align-items: stretch;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   ESPACE VISUEL GAUCHE
+===================================================== */
+
+.auth-visual {
+    position: relative;
+    z-index: 1;
+
+    grid-column: 1;
+    grid-row: 1;
+
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    /*
+       Le débordement permet à la photo de se prolonger
+       progressivement dans l'espace du dégradé.
+    */
+    margin-right: clamp(80px, 10vw, 180px);
+
+    overflow: hidden;
+
+    /*
+       Fusion progressive de la photographie avec
+       le fond principal.
+    */
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        #000000 0%,
+        #000000 54%,
+        rgba(0, 0, 0, .85) 68%,
+        rgba(0, 0, 0, .35) 84%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        90deg,
+        #000000 0%,
+        #000000 54%,
+        rgba(0, 0, 0, .85) 68%,
+        rgba(0, 0, 0, .35) 84%,
+        transparent 100%
+    );
+}
+
+.auth-visual img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    /*
+       Légère assombrissement pour harmoniser
+       la photographie avec le bleu nuit.
+    */
+    filter: brightness(.82) saturate(.88);
+}
+
+
+/* =====================================================
+   ESPACE DROIT : INSCRIPTION
+===================================================== */
+
+.auth-panel {
+    position: relative;
+    z-index: 2;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    min-width: 0;
+
+    display: grid;
+    place-items: center;
+
+    padding:
+        112px
+        clamp(24px, 5vw, 76px)
+        76px
+        10px;
+}
+
+
+/* =====================================================
+   BLOC D'INSCRIPTION
+===================================================== */
+
+.auth-card {
+    width: min(100%, 460px);
+
+    padding: 44px 40px 38px;
+
+    background: var(--clic-paper);
+
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 22px;
+
+    box-shadow:
+        0 24px 70px rgba(0, 0, 0, .20),
+        0 4px 12px rgba(0, 0, 0, .05);
+}
+
+.auth-eyebrow {
+    margin: 0 0 12px;
+
+    color: var(--auth-blue);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.auth-card h1 {
+    margin: 0;
+
+    color: var(--clic-ink);
+
+    font-size: clamp(27px, 4vw, 34px);
+    font-weight: 700;
+
+    line-height: 1.15;
+    letter-spacing: -.045em;
+}
+
+.auth-description {
+    margin: 14px 0 30px;
+
+    color: var(--clic-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   BOUTON GOOGLE
+===================================================== */
+
+.google-button-wrap {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#google-signin-button {
+    width: 100%;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#google-signin-button iframe {
+    max-width: 100%;
+}
+
+#google-signin-button.is-loading {
+    opacity: .65;
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   MESSAGES D'AUTHENTIFICATION
+===================================================== */
+
+.auth-feedback {
+    display: none;
+
+    margin: 18px 0 0;
+    padding: 12px 14px;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.auth-feedback.is-visible {
+    display: block;
+}
+
+.auth-feedback.error {
+    color: var(--clic-error);
+    background: #FFF2F2;
+    border: 1px solid #F1D6D6;
+}
+
+.auth-feedback.success {
+    color: var(--clic-success);
+    background: #EFF9F3;
+    border: 1px solid #D1EADB;
+}
+
+
+/* =====================================================
+   SÉPARATEUR ET LIENS
+===================================================== */
+
+.auth-divider {
+    height: 1px;
+
+    margin: 28px 0 20px;
+
+    background: var(--clic-line);
+}
+
+.auth-switch {
+    margin: 0;
+
+    color: var(--clic-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.auth-switch a {
+    color: var(--clic-ink);
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: var(--auth-blue);
+    text-decoration: underline;
+}
+
+.auth-legal {
+    margin: 23px 0 0;
+
+    color: #8490A0;
+
+    font-size: 10px;
+    line-height: 1.65;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   PIED DE PAGE
+===================================================== */
+
+.auth-footer {
+    position: absolute;
+    right: clamp(24px, 5vw, 80px);
+    bottom: 22px;
+
+    z-index: 3;
+
+    color: rgba(255, 255, 255, .56);
+
+    font-size: 10px;
+    text-align: right;
+}
+
+
+/* =====================================================
+   TABLETTES
+===================================================== */
+
+@media (max-width: 900px) and (min-width: 761px) {
+
+    .auth-main {
+        grid-template-columns:
+            minmax(0, .85fr)
+            minmax(370px, 1.15fr);
+    }
+
+    .auth-visual {
+        margin-right: 90px;
+    }
+
+    .auth-panel {
+        padding-right: 28px;
+        padding-left: 0;
+    }
+
+    .auth-card {
+        padding: 38px 32px 34px;
+    }
+}
+
+
+/* =====================================================
+   MOBILES
+===================================================== */
+
+@media (max-width: 760px) {
+
+    .auth-header {
+        min-height: 76px;
+        padding: 0 22px;
+    }
+
+    .auth-brand img {
+        width: 96px;
+    }
+
+    .auth-main {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(230px, 30svh) auto;
+
+        min-height: 100svh;
+
+        padding-bottom: 36px;
+    }
+
+    /*
+       Sur mobile, l'image devient une zone supérieure.
+       Elle se fond progressivement dans le dégradé inférieur.
+    */
+    .auth-visual {
+        grid-column: 1;
+        grid-row: 1;
+
+        min-height: 230px;
+        margin: 0;
+
+        -webkit-mask-image: linear-gradient(
+            180deg,
+            #000000 0%,
+            #000000 58%,
+            rgba(0, 0, 0, .65) 78%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            180deg,
+            #000000 0%,
+            #000000 58%,
+            rgba(0, 0, 0, .65) 78%,
+            transparent 100%
+        );
+    }
+
+    .auth-panel {
+        grid-column: 1;
+        grid-row: 2;
+
+        padding: 0 20px 36px;
+
+        margin-top: -12px;
+    }
+
+    .auth-card {
+        width: min(100%, 460px);
+
+        padding: 36px 28px 30px;
+
+        border-radius: 18px;
+    }
+
+    .auth-card h1 {
+        font-size: 30px;
+    }
+
+    .auth-description {
+        font-size: 13px;
+    }
+
+    .auth-footer {
+        position: relative;
+
+        right: auto;
+        bottom: auto;
+
+        padding: 0 20px 22px;
+
+        text-align: center;
+    }
+}
+
+
+/* =====================================================
+   PETITS ÉCRANS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .auth-header {
+        padding: 0 18px;
+    }
+
+    .auth-brand img {
+        width: 88px;
+    }
+
+    .auth-panel {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .auth-card {
+        padding: 32px 22px 28px;
+    }
+
+    .auth-card h1 {
+        font-size: 27px;
+    }
+}

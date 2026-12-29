@@ -1,0 +1,680 @@
+/* =========================================================
+   CLIC — DIRECTION ARTISTIQUE PREMIUM
+   Palette : Bleu principal #2563EB, bleu profond #0B1220,
+   blanc #F8FAFC.
+   Feuille de surcouche : aucun comportement ni logique modifié.
+   ========================================================= */
+
+:root {
+    --clic-blue: #2563EB;
+    --clic-deep: #0B1220;
+    --clic-white: #F8FAFC;
+    --clic-navy: #0B1220;
+    --clic-black: #0B1220;
+    --clic-text: #0B1220;
+    --clic-muted: #64748B;
+    --clic-border: #DCE5F2;
+    --clic-soft: #EEF4FF;
+    --clic-success: #18794E;
+    --clic-success-bg: #EFF8F2;
+    --clic-error: #B42318;
+    --clic-error-bg: #FEF3F2;
+    --clic-radius: 16px;
+    --clic-transition: 200ms cubic-bezier(.2, .7, .2, 1);
+}
+
+html {
+    min-height: 100%;
+    background: var(--clic-deep);
+}
+
+body {
+    min-height: 100vh;
+    color: var(--clic-white);
+    background-color: var(--clic-deep);
+    background-image:
+        radial-gradient(ellipse at 88% 8%, rgba(37, 99, 235, .32) 0%, rgba(37, 99, 235, 0) 35%),
+        linear-gradient(132deg, #0B1220 60%, #2563EB 100%);
+    background-attachment: fixed;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, .34);
+    outline-offset: 3px;
+}
+
+/* Cadre général et identité */
+.site-shell {
+    width: min(100% - 40px, 960px);
+}
+
+.site-header {
+    border-bottom-color: rgba(248, 250, 252, .18);
+}
+
+
+
+.brand-logo {
+    width: 164px;
+}
+
+.header-note {
+    color: rgba(248, 250, 252, .78);
+}
+
+
+
+/* Présentation */
+.main-content {
+    padding-top: 48px;
+}
+
+.intro {
+    max-width: 720px;
+}
+
+.eyebrow,
+.step-kicker {
+    color: rgba(248, 250, 252, .74);
+}
+
+.intro h1 {
+    color: var(--clic-white);
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 700;
+    letter-spacing: -.055em;
+    text-shadow: 0 8px 30px rgba(11, 18, 32, .18);
+}
+
+.intro-copy {
+    color: rgba(248, 250, 252, .78);
+}
+
+/* Panneau principal : surface claire sur le fond dégradé */
+.recharge-panel {
+    border: none;
+    background:inherit;
+}
+/* Barre de progression */
+.progress-step {
+    color: #94A3B8;
+}
+
+.progress-step.is-current {
+    color: var(--clic-deep);
+}
+
+.progress-step.is-current span,
+.progress-step.is-complete span {
+    color: var(--clic-white);
+    background: var(--clic-blue);
+    border-color: var(--clic-blue);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, .22);
+}
+
+.progress-step.is-complete {
+    color: var(--clic-blue);
+}
+
+.progress-line {
+    background: #DCE5F2;
+}
+
+/* Titres et séparateurs */
+.section-heading h2,
+.step-heading-row h2 {
+    color: var(--clic-white);
+    
+}
+
+.section-description {
+    color: var(--clic-muted);
+}
+
+.section-description strong {
+    color: var(--clic-white);
+}
+
+
+
+.back-btn {
+    color: var(--clic-blue);
+    transition: color var(--clic-transition), transform var(--clic-transition);
+}
+
+.back-btn:hover {
+    color: var(--clic-deep);
+    transform: translateX(-2px);
+}
+
+/* Cartes réseaux, catégories et offres */
+.network-btn,
+.type-btn,
+.offer-card {
+    background:inherit;
+}
+
+.network-btn:hover,
+.type-btn:hover, .offer-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--clic-white);
+    background: #F8FAFF;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, .09);
+    border-radius: 10px;
+    color: var(--clic-black);
+}
+
+.network-btn.is-selected,
+.network-btn.border-brand-blue,
+.type-btn.is-selected,
+.type-btn.border-brand-blue,
+.offer-card.is-selected,
+.offer-card.border-brand-blue {
+    border-color: var(--clic-blue);
+    background: #EEF4FF;
+    box-shadow:
+        inset 0 0 0 1px var(--clic-white),
+        0 8px 20px rgba(37, 99, 235, .10);
+        border-radius: 10px;
+        color: var(--clic-black);
+}
+
+.network-name {
+    color: var(--clic-deep);
+}
+
+
+/* =========================================================
+   TYPE DE RECHARGEMENT — Gestion des couleurs des titres
+   ========================================================= */
+
+/* Hover : le titre devient noir */
+.type-btn:hover .type-title {
+    color: #000000;
+}
+
+/* Sélection : le titre reste noir */
+.type-btn.is-selected .type-title,
+.type-btn.border-brand-blue .type-title {
+    color: #000000;
+}
+
+/* Accessibilité : même comportement au focus clavier */
+.type-btn:focus-visible .type-title {
+    color: #000000;
+}
+
+
+.type-description,
+.offer-duration {
+    color: #64748B;
+}
+
+.offer-price {
+    color: var(--clic-blue);
+}
+
+.offer-empty {
+    border-color: #C8D7F0;
+    color: var(--clic-muted);
+    background: #F8FAFC;
+}
+
+/* Chargement */
+.loader-state {
+    color: var(--clic-muted);
+}
+
+.loader-spinner {
+    border-color: #DCE5F2;
+    border-top-color: var(--clic-blue);
+}
+
+/* Résumé de commande et formulaire destinataire */
+.order-summary {
+    border: none;
+    background: inherit;
+}
+
+.summary-label {
+    color: white;
+}
+
+.order-summary strong {
+    color: var(--clic-white);
+}
+
+.recipient-fieldset legend,
+.recipient-fields > label,
+.beneficiary-name-wrap > label,
+.field-heading-row label {
+    color: var(--clic-white);
+}
+.saved-beneficiary-block > label{
+    color: black;
+}
+.recipient-mode-btn {
+    border:none;
+    background: inherit;
+    color: var(--clic-white);
+    transition: border-color var(--clic-transition), background var(--clic-transition), box-shadow var(--clic-transition);
+}
+
+.recipient-mode-btn:hover {
+    border-color: rgba(37, 99, 235, .48);
+    background: #F8FAFF;
+    color: black;
+}
+
+.recipient-mode-btn.is-selected {
+    border-color: var(--clic-blue);
+    background: #EEF4FF;
+    box-shadow: inset 0 0 0 1px var(--clic-blue);
+    color: black;
+}
+
+.recipient-mode-btn small {
+    color: #64748B;
+}
+
+.inline-notice {
+    border: 1px solid #DCE7FA;
+    color: #475569;
+    background: #EEF4FF;
+}
+
+.text-action {
+    color: var(--clic-blue);
+}
+
+.text-action:hover {
+    color: var(--clic-deep);
+}
+
+input[type="tel"],
+input[type="text"],
+select {
+    border-color: #D4DEEC;
+    border-radius: 10px;
+    color: var(--clic-black);
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(11, 18, 32, .025);
+}
+
+input[type="tel"]:hover,
+input[type="text"]:hover,
+select:hover {
+    border-color: #A9BFE8;
+}
+
+input[type="tel"]:focus,
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--clic-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .11);
+}
+
+input::placeholder {
+    color: #94A3B8;
+}
+
+.field-hint,
+.phone-feedback {
+    color: #64748B;
+}
+
+.saved-beneficiary-block {
+    padding: 15px;
+    border: 1px solid #E0E8F5;
+    border-radius: 13px;
+    background: #F4F7FC;
+}
+
+.saved-controls select {
+    min-width: 0;
+    color: black;
+}
+
+.secondary-btn {
+    border-color: #C8D7F0;
+    color: var(--clic-blue);
+    background: #FFFFFF;
+   
+}
+
+.secondary-btn:not(:disabled):hover {
+    
+    color: var(--clic-black);
+    background: #EEF4FF;
+}
+
+.save-beneficiary-block {
+    border-top-color: #E0E8F5;
+}
+
+.checkbox-row {
+    color: #475569;
+}
+
+.checkbox-row input {
+    accent-color: var(--clic-blue);
+}
+
+.beneficiary-name-wrap label {
+    color: var(--clic-muted);
+}
+
+/* Action principale */
+.primary-btn {
+    border-color: var(--clic-blue);
+    border-radius: 11px;
+    color: #FFFFFF;
+    background: var(--clic-blue);
+    box-shadow: 0 9px 20px rgba(37, 99, 235, .20);
+    font-weight: 700;
+    transition: transform var(--clic-transition), box-shadow var(--clic-transition), background var(--clic-transition);
+}
+
+.primary-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    border-color: #1D4ED8;
+    background: #1D4ED8;
+    box-shadow: 0 13px 26px rgba(37, 99, 235, .25);
+}
+
+.primary-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.primary-btn:disabled {
+    border-color: #94A3B8;
+    background: #94A3B8;
+    box-shadow: none;
+}
+
+/* Messages et résultat */
+.status-message {
+    border-color: #DCE5F2;
+    border-radius: 12px;
+    color: var(--clic-deep);
+    background: #EEF4FF;
+}
+
+.status-message.is-success {
+    border-color: #B8E0C8;
+    color: #166534;
+    background: #F0FDF4;
+}
+
+.status-message.is-error {
+    border-color: #F2C7C7;
+    color: #991B1B;
+    background: #FEF2F2;
+}
+
+/* Pied de page */
+.site-footer {
+    color: rgba(248, 250, 252, .72);
+}
+
+.slogan {
+    color: var(--clic-white);
+}
+
+/* =========================================================
+   PARAMÈTRES — harmonisation avec le nouveau thème
+   Les composants et leur fonctionnement restent identiques.
+   ========================================================= */
+
+.settings-backdrop {
+    background: rgba(5, 12, 28, .62);
+    backdrop-filter: blur(3px);
+}
+
+.settings-drawer {
+    border-left-color: #DCE5F2;
+    background: var(--clic-white);
+    box-shadow: -18px 0 55px rgba(4, 12, 28, .24);
+}
+
+.settings-header {
+    border-bottom-color: #DCE5F2;
+    background: #FFFFFF;
+}
+
+.settings-eyebrow,
+.settings-group h3 {
+    color: var(--clic-blue);
+}
+
+.settings-header h2,
+.settings-account-info strong,
+.settings-item-heading strong,
+.settings-profile-data dd,
+.settings-beneficiary-info strong,
+.settings-preference-row strong,
+.settings-beneficiary-actions button:hover {
+    color: var(--clic-deep);
+}
+
+.settings-close,
+.settings-edit-icon {
+    border-color: #DCE5F2;
+    color: var(--clic-deep);
+    background: #FFFFFF;
+}
+
+.settings-close:hover,
+.settings-edit-icon:hover {
+    border-color: var(--clic-blue);
+    color: var(--clic-blue);
+    background: #EEF4FF;
+}
+
+.settings-account {
+    border-color: #DCE7FA;
+    background: #EEF4FF;
+}
+
+.settings-avatar {
+    background: var(--clic-blue);
+    color: #FFFFFF;
+}
+
+.settings-account-info span,
+.settings-item-heading p,
+.settings-status,
+.settings-profile-data dt,
+.settings-profile-data dd small,
+.settings-notice,
+.settings-action span,
+.settings-preference-row span,
+.settings-switch-row small,
+.settings-beneficiary-info span,
+.settings-empty {
+    color: #64748B;
+}
+
+.settings-content::-webkit-scrollbar-thumb {
+    background: #B9CBE8;
+}
+
+.settings-block,
+.settings-beneficiary,
+.settings-action,
+.settings-preference-row,
+.settings-switch-row,
+.settings-logout {
+    border-color: #DCE5F2;
+}
+
+.settings-action {
+    color: var(--clic-deep);
+    transition: color var(--clic-transition), padding-left var(--clic-transition);
+}
+
+.settings-action:not(:disabled):hover {
+    padding-left: 5px;
+    color: var(--clic-blue);
+}
+
+.settings-switch-row > span {
+    color: var(--clic-deep);
+}
+
+.settings-switch-row input {
+    accent-color: var(--clic-blue);
+}
+
+.settings-beneficiary-actions button {
+    color: #64748B;
+}
+
+.settings-beneficiary-actions button.is-favorite,
+.settings-add-btn {
+    color: var(--clic-blue);
+}
+
+.settings-add-btn:hover {
+    color: var(--clic-deep);
+}
+
+.settings-beneficiary-form,
+.settings-profile-form {
+    border-color: #DCE5F2;
+    background: #F1F5FB;
+}
+
+.settings-beneficiary-form label,
+.settings-profile-field label {
+    color: #475569;
+}
+
+.settings-beneficiary-form input,
+.settings-profile-field input {
+    border-color: #D4DEEC;
+    color: var(--clic-deep);
+    background: #FFFFFF;
+}
+
+.settings-beneficiary-form input:focus,
+.settings-profile-field input:focus {
+    border-color: var(--clic-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
+}
+
+.settings-save-btn {
+    border-color: var(--clic-blue);
+    color: #FFFFFF;
+    background: var(--clic-blue);
+}
+
+.settings-save-btn:hover {
+    border-color: #1D4ED8;
+    background: #1D4ED8;
+}
+
+.settings-cancel-btn {
+    border-color: #C8D7F0;
+    color: var(--clic-deep);
+    background: #FFFFFF;
+}
+
+.settings-cancel-btn:hover {
+    border-color: var(--clic-blue);
+    color: var(--clic-blue);
+    background: #EEF4FF;
+}
+
+.settings-edit-icon:focus-visible,
+.settings-profile-form input:focus-visible {
+    outline-color: rgba(37, 99, 235, .45);
+}
+
+.settings-logout button {
+    border-color: #B9CBE8;
+    color: var(--clic-deep);
+    background: #FFFFFF;
+}
+
+.settings-logout button:hover:not(:disabled) {
+    border-color: var(--clic-blue);
+    color: var(--clic-blue);
+    background: #EEF4FF;
+}
+
+.settings-logout button:focus-visible {
+    outline-color: rgba(37, 99, 235, .45);
+}
+
+.settings-logout p {
+    color: #64748B;
+}
+
+/* États métier conservés pour ne pas brouiller les retours utilisateur. */
+#self-number-message.is-error,
+#saved-beneficiaries-feedback.is-error,
+.saved-beneficiary-block .field-hint.is-error {
+    color: #B42318;
+    background: #FEF3F2;
+}
+
+#self-number-message.is-success,
+#saved-beneficiaries-feedback.is-success,
+.saved-beneficiary-block .field-hint.is-success {
+    color: #18794E;
+    background: #EFF8F2;
+}
+
+@media (max-width: 640px) {
+    .site-shell {
+        width: min(100% - 28px, 960px);
+    }
+
+    .brand-link {
+        padding: 7px 10px;
+        border-radius: 11px;
+    }
+
+    .brand-logo {
+        width: 132px;
+    }
+
+    .main-content {
+        padding-top: 35px;
+    }
+
+    .intro h1 {
+        font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .recharge-panel {
+        border: none;
+    }
+
+    .network-btn,
+    .type-btn,
+    .offer-card {
+        border-radius: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-link,
+    .network-btn,
+    .type-btn,
+    .offer-card,
+    .primary-btn,
+    .settings-action {
+        transition: none !important;
+    }
+}

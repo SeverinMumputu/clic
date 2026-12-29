@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1220">
+    <meta name="description" content="Créez votre compte CLIC avec Google.">
+
+    <title>Inscription — CLIC</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="auth_inscription.css">
+
+    <script
+        src="https://accounts.google.com/gsi/client"
+        async
+        defer
+        onload="window.initialiserAuthentificationGoogle && window.initialiserAuthentificationGoogle()">
+    </script>
+
+    <script src="clic-config.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-shell">
+
+        <!-- EN-TÊTE -->
+        <header class="auth-header">
+
+            <a class="auth-brand" href="#" aria-label="">
+                <img src="LOGO_BLANC_CLIC_2.png" alt="CLIC">
+            </a>
+
+            <a class="auth-header-link" href="connexion.html">
+                Se connecter
+            </a>
+
+        </header>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="auth-main">
+
+            <!-- ESPACE VISUEL GAUCHE -->
+            <div class="auth-visual" aria-hidden="true">
+                <img
+                    src="ILLUSTRATION RESEAU 2.png"
+                    alt=""
+                    fetchpriority="high"
+                >
+            </div>
+
+
+            <!-- ESPACE INSCRIPTION DROITE -->
+            <div class="auth-panel">
+
+                <!-- BLOC D'INSCRIPTION : STRUCTURE CONSERVÉE -->
+                <section
+                    class="auth-card"
+                    data-auth-mode="inscription"
+                    aria-labelledby="auth-title"
+                >
+
+                    <p class="auth-eyebrow">Rejoindre CLIC</p>
+
+                    <h1 id="auth-title">Créer votre compte.</h1>
+
+                    <p class="auth-description">
+                        Utilisez votre compte Google pour créer votre espace
+                        CLIC en quelques instants. Vos informations autorisées
+                        seront enregistrées de manière sécurisée.
+                    </p>
+
+                    <div class="google-button-wrap">
+                        <div
+                            id="google-signin-button"
+                            aria-label="Continuer avec Google">
+                        </div>
+                    </div>
+
+                    <p
+                        id="auth-feedback"
+                        class="auth-feedback"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                    <div class="auth-divider"></div>
+
+                    <p class="auth-switch">
+                        Vous avez déjà un compte ?
+                        <a href="connexion.html">Se connecter</a>
+                    </p>
+
+                    <p class="auth-legal">
+                        CLIC utilise les informations de profil partagées
+                        par Google pour créer votre compte et vous reconnaître
+                        lors de vos prochaines connexions.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </main>
+
+
+        <!-- PIED DE PAGE -->
+        <footer class="auth-footer">
+            © 2026 CLIC. Tous droits réservés.
+        </footer>
+
+    </div>
+
+</body>
+</html>
