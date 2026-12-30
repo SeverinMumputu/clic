@@ -503,18 +503,29 @@
                 }
             );
 
-            const data = await response.json();
+                    const data = await response.json().catch(() => ({}));
 
-            if (!response.ok) {
+            if (!response.ok || data.success !== true) {
                 throw new Error(
                     data.message || "Erreur lors de la création de la commande."
                 );
             }
 
-            showMessage(
-                `Commande ${data.order.id} enregistrée. En attente de traitement par Thor.`,
-                true
+            const checkoutUrl = String(data.payment?.checkoutUrl || "").trim();
+            if (!checkoutUrl) {
+                throw new Error("Le serveur n'a pas retourné de lien de paiement OPTgateway.");
+            }
+
+            const urlPaiement = new URL(checkoutUrl);
+            if (urlPaiement.protocol !== "https:") {
+                throw new Error("Le lien de paiement reçu n'est pas sécurisé.");
+            }
+
+            showInfoMessage(
+                `Commande ${data.order.id} créée. Vous allez être redirigé vers le paiement sécurisé. La recharge attendra la confirmation du serveur.`
             );
+
+            window.location.assign(urlPaiement.toString());
 
         } catch (error) {
 
@@ -538,6 +549,105 @@
             statusBox.classList.remove('hidden');
             statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
+
+    async function verifierPaiementAuRetour() {
+    const params = new URLSearchParams(window.location.search);
+    const orderReference = params.get("clic_order");
+
+    if (!orderReference) return;
+
+    const nombreEssaisMax = 45;
+    let statutTerminalAtteint = false;
+
+    function nettoyerURLRetour() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("clic_order");
+        url.searchParams.delete("clic_payment_return");
+        url.searchParams.delete("clic_cancel");
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+    }
+
+    for (let tentative = 1; tentative <= nombreEssaisMax; tentative++) {
+        try {
+            const response = await fetch(
+                `${API_BASE_URL}/api/webhooks/optgateway/status`,
+                {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({ orderReference })
+                }
+            );
+
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok || data.success !== true) {
+                throw new Error(
+                    data.message || `Vérification du paiement impossible (HTTP ${response.status}).`
+                );
+            }
+
+            if (data.payment?.status === "paid") {
+                showMessage(
+                    `Paiement confirmé par OPTgateway. La commande ${data.order.id} est débloquée et mise à disposition de Thor.`,
+                    true
+                );
+                statutTerminalAtteint = true;
+                nettoyerURLRetour();
+                break;
+            }
+
+            if (["failed", "cancelled"].includes(data.payment?.status)) {
+                showMessage(
+                    "Le paiement n'a pas abouti. La commande n'a pas été transmise à Thor. Vous pouvez recommencer une nouvelle commande.",
+                    false
+                );
+                statutTerminalAtteint = true;
+                nettoyerURLRetour();
+                break;
+            }
+
+            if (data.webhook?.notified) {
+                showInfoMessage(
+                    "Le serveur CLIC a bien reçu une notification OPTgateway. La confirmation du paiement est en cours de vérification. Aucune recharge ne sera exécutée avant cette confirmation."
+                );
+            } else {
+                showInfoMessage(
+                    "Paiement en attente de confirmation par le serveur OPTgateway. La commande n'est pas encore transmise à Thor."
+                );
+            }
+
+        } catch (error) {
+            console.error("[CLIC] Vérification du webhook au retour :", error);
+
+            if (error.message && /session|connecter|authentification/i.test(error.message)) {
+                showMessage(error.message, false);
+                statutTerminalAtteint = true;
+                break;
+            }
+        }
+
+        if (tentative < nombreEssaisMax) {
+            await new Promise(resolve => setTimeout(resolve, 2000));
+        }
+    }
+
+    if (!statutTerminalAtteint) {
+        showInfoMessage(
+            "Le paiement n'est pas encore confirmé. Votre commande reste bloquée et Thor ne peut pas l'exécuter. Vous pourrez consulter son état en revenant sur cette page."
+        );
+    }
+}
+
+    function showInfoMessage(msg) {
+    statusBox.textContent = msg;
+    statusBox.className = "mt-6 text-center text-sm font-medium rounded-xl p-4 animate-fade-in-up bg-blue-50 text-blue-700 border border-blue-200";
+    statusBox.classList.remove("hidden");
+    statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
 
 
 
@@ -857,3 +967,4 @@ if (deleteSavedBeneficiaryBtn) {
 // Affichage initial du cache ; la version synchronisée MySQL est chargée
 // à l'ouverture de l'étape destinataire ou au clic sur « Autre numéro ».
 renderSavedBeneficiaries();
+verifierPaiementAuRetour();
