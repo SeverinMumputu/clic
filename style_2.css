@@ -613,6 +613,22 @@ body.settings-open {
         border-left: 0;
     }
 
+   .settings-item-heading strong {
+    font-size: 14px;
+}
+
+.settings-profile-data dt {
+    font-size: 11px;
+}
+
+.settings-profile-data dd {
+    font-size: 14px;
+}
+
+.settings-profile-data dd small {
+    font-size: 11px;
+}
+
 }
 
 /* =========================================
