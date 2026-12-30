@@ -15,6 +15,8 @@ const API_BASE_URL = String(
     const submitButton = document.getElementById("submit-btn");
 
     let etatAbonnement = { active: null, pending: null, retryable: null, history: [] };
+    let etatAbonnementDisponible = false;
+    let formulesDisponibles = false;
     let plansDisponibles = [];
     let offresDisponibles = [];
     let offreSelectionnee = null;
@@ -76,6 +78,17 @@ const API_BASE_URL = String(
         if (!currentBox) return;
         currentBox.replaceChildren();
 
+        if (!etatAbonnementDisponible) {
+            currentBox.appendChild(
+                creerElement(
+                    "p",
+                    "subscription-current-empty",
+                    "L'état de votre abonnement ne peut pas être vérifié pour le moment. Les formules restent consultables, mais la souscription est temporairement désactivée pour éviter un double paiement."
+                )
+            );
+            return;
+        }
+
         const { active, pending, retryable } = etatAbonnement;
 
         if (active) {
@@ -136,7 +149,19 @@ const API_BASE_URL = String(
         if (!plansBox) return;
         plansBox.replaceChildren();
 
-        const bloque = Boolean(etatAbonnement.active || etatAbonnement.pending);
+        if (!formulesDisponibles) {
+            plansBox.appendChild(
+                creerElement("p", "subscription-unavailable", "Les formules ne peuvent pas être chargées pour le moment. Réessayez après vérification de votre connexion.")
+            );
+            return;
+        }
+
+        const bloque = !etatAbonnementDisponible || Boolean(etatAbonnement.active || etatAbonnement.pending);
+        const libelleBouton = !etatAbonnementDisponible
+            ? "Vérification indisponible"
+            : bloque
+                ? "Indisponible"
+                : "Choisir cette formule";
 
         plans.forEach(plan => {
             const card = creerElement("article", "subscription-plan-card");
@@ -148,7 +173,7 @@ const API_BASE_URL = String(
 
             const price = creerElement("p", "subscription-plan-price", formaterPrix(plan.prixFC));
             const description = creerElement("p", "subscription-plan-description", plan.description);
-            const button = creerElement("button", "subscription-plan-action", bloque ? "Indisponible" : "Choisir cette formule");
+            const button = creerElement("button", "subscription-plan-action", libelleBouton);
             button.type = "button";
             button.dataset.subscriptionPlan = plan.code;
             button.disabled = bloque;
@@ -161,6 +186,13 @@ const API_BASE_URL = String(
     function renderSubscriptionHistory() {
         if (!historyBox) return;
         historyBox.replaceChildren();
+
+        if (!etatAbonnementDisponible) {
+            historyBox.appendChild(
+                creerElement("p", "subscription-history-empty", "Historique indisponible tant que l'état de l'abonnement n'a pas pu être vérifié.")
+            );
+            return;
+        }
 
         const demandeAffichee = etatAbonnement.pending || etatAbonnement.retryable;
         const anciens = etatAbonnement.history.filter(item =>
@@ -200,6 +232,7 @@ const API_BASE_URL = String(
             retryable: statusData.retryable || null,
             history: Array.isArray(statusData.history) ? statusData.history : []
         };
+        etatAbonnementDisponible = true;
         rendreEtatAbonnement();
         return etatAbonnement;
     }
@@ -207,29 +240,57 @@ const API_BASE_URL = String(
     async function actualiserAbonnements({ afficherMessage = false } = {}) {
         if (!plansBox || !currentBox) return null;
 
-        try {
-            const [plansData] = await Promise.all([
-                apiJSON("/api/subscriptions/plans"),
-                chargerEtatAbonnementSeul()
-            ]);
+        const [resultatPlans, resultatEtat] = await Promise.allSettled([
+            apiJSON("/api/subscriptions/plans"),
+            chargerEtatAbonnementSeul()
+        ]);
 
-            plansDisponibles = Array.isArray(plansData.plans) ? plansData.plans : [];
+        if (resultatPlans.status === "fulfilled") {
+            formulesDisponibles = true;
+            plansDisponibles = Array.isArray(resultatPlans.value.plans)
+                ? resultatPlans.value.plans
+                : [];
+        } else {
+            formulesDisponibles = false;
+            console.error("[CLIC ABONNEMENTS] Chargement des formules impossible :", resultatPlans.reason);
+            plansDisponibles = [];
+            renderPlans(plansDisponibles);
+        }
+
+        if (resultatEtat.status === "rejected") {
+            etatAbonnementDisponible = false;
+            etatAbonnement = { active: null, pending: null, retryable: null, history: [] };
             rendreEtatAbonnement();
+            console.error("[CLIC ABONNEMENTS] Vérification de l'état impossible :", resultatEtat.reason);
 
-            if (afficherMessage) {
-                afficherFeedback("État de votre abonnement actualisé.", "success");
-            }
-            return etatAbonnement;
-        } catch (error) {
-            console.error("[CLIC ABONNEMENTS] Chargement impossible :", error);
-            afficherFeedback(error.message || "Impossible de charger les abonnements.", "error");
-            if (plansBox) {
-                plansBox.replaceChildren(
-                    creerElement("p", "subscription-unavailable", "Les formules ne peuvent pas être chargées pour le moment. Réessayez après vérification de votre connexion.")
+            if (resultatPlans.status === "fulfilled") {
+                afficherFeedback(
+                    "Les formules sont chargées, mais CLIC ne peut pas vérifier votre abonnement actuel. La souscription reste désactivée jusqu'au rétablissement de cette vérification.",
+                    "error"
+                );
+            } else {
+                afficherFeedback(
+                    resultatPlans.reason?.message || "Impossible de charger les abonnements.",
+                    "error"
                 );
             }
             return null;
         }
+
+        rendreEtatAbonnement();
+
+        if (resultatPlans.status === "rejected") {
+            afficherFeedback(
+                resultatPlans.reason?.message || "Impossible de charger les formules.",
+                "error"
+            );
+            return etatAbonnement;
+        }
+
+        if (afficherMessage) {
+            afficherFeedback("État de votre abonnement actualisé.", "success");
+        }
+        return etatAbonnement;
     }
 
     function attendre(ms) {
@@ -321,7 +382,7 @@ const API_BASE_URL = String(
     }
 
     async function demanderSouscription(codeFormule, button) {
-        if (etatAbonnement.active || etatAbonnement.pending) return;
+        if (!etatAbonnementDisponible || etatAbonnement.active || etatAbonnement.pending) return;
         if (button) button.disabled = true;
 
         afficherFeedback("Enregistrement de votre demande…", "info");
@@ -356,6 +417,7 @@ const API_BASE_URL = String(
     }
 
         async function reprendrePaiementSouscription(id, button) {
+        if (!etatAbonnementDisponible) return;
         if (button) button.disabled = true;
         afficherFeedback("Récupération de votre session de paiement…", "info");
 
