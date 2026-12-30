@@ -15,6 +15,7 @@
     <!-- Direction artistique premium CLIC : dégradé bleu profond / bleu principal -->
     <link rel="stylesheet" href="theme-premium.css">
     <link rel="stylesheet" href="abonnements.css">
+    <link rel="stylesheet" href="numeros_favoris.css">
 </head>
 <body>
     <div class="site-shell">
@@ -488,7 +489,7 @@
                                 </button>
                                 <button type="button" id="recipient-other" class="recipient-mode-btn is-selected" aria-pressed="true">
                                     <span>Autre numéro</span>
-                                    <small>Recharger un proche</small>
+                                    <small>Choisir un numéro favori</small>
                                 </button>
                             </div>
                             <p id="self-number-message" class="inline-notice" hidden></p>
@@ -508,7 +509,7 @@
                                 <p id="phone-feedback" class="phone-feedback" aria-live="polite">Entrez le numéro correspondant au réseau sélectionné.</p>
                             </div>
 
-                            <div class="saved-beneficiary-block">
+                            <div class="saved-beneficiary-block" hidden>
                                 <label for="saved-beneficiaries">Numéros enregistrés</label>
                                 <div class="saved-controls">
                                     <select id="saved-beneficiaries" aria-label="Choisir un numéro enregistré">
@@ -544,6 +545,70 @@
             </section>
         </main>
 
+        <!-- SÉLECTEUR COMPACT DES NUMÉROS FAVORIS -->
+        <div
+            id="favorite-beneficiaries-modal"
+            class="favorite-modal-backdrop"
+            hidden>
+            <section
+                class="favorite-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="favorite-modal-title"
+                aria-describedby="favorite-modal-description"
+                tabindex="-1">
+
+                <header class="favorite-modal-header">
+                    <div class="favorite-modal-heading">
+                        <p class="favorite-modal-kicker">ESPACE PERSONNEL</p>
+                        <h2 id="favorite-modal-title">Choisir un numéro</h2>
+                        <p id="favorite-modal-description">
+                            Sélectionnez un numéro favori associé à votre compte CLIC.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="favorite-modal-close"
+                        class="favorite-modal-close"
+                        aria-label="Fermer la fenêtre">
+                        &times;
+                    </button>
+                </header>
+
+                <p
+                    id="favorite-modal-feedback"
+                    class="favorite-modal-feedback"
+                    role="status"
+                    aria-live="polite">
+                    Chargement de vos numéros favoris…
+                </p>
+
+                <div
+                    id="favorite-beneficiaries-list"
+                    class="favorite-beneficiaries-list"
+                    aria-label="Numéros favoris">
+                    <p class="favorite-modal-empty">Chargement de vos numéros favoris…</p>
+                </div>
+
+                <footer class="favorite-modal-actions">
+                    <button
+                        type="button"
+                        id="favorite-modal-cancel"
+                        class="favorite-modal-cancel">
+                        Annuler
+                    </button>
+                    <button
+                        type="button"
+                        id="favorite-modal-confirm"
+                        class="favorite-modal-confirm"
+                        disabled>
+                        Confirmer
+                    </button>
+                </footer>
+            </section>
+        </div>
+
         <footer class="site-footer">
             <span class="slogan">La même qualité, c'est juste le prix qui baisse.</span>
             <a href="#">Tout savoir sur CLIC</a>
@@ -556,6 +621,9 @@
 
 <!-- Logique du parcours de commande -->
 <script src="app.js" defer></script>
+
+<!-- Sélection premium des numéros favoris -->
+<script src="beneficiaires-favoris.js" defer></script>
 
 <!-- Gestion des paramètres -->
 <script src="parametres.js" defer></script>
