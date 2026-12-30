@@ -31,12 +31,12 @@
 
         const label = toggle.querySelector('.settings-beneficiaries-toggle-label');
         const chevron = toggle.querySelector('.settings-beneficiaries-chevron');
-        const remaining = Number(toggle.dataset.remaining || 0);
+       //const remaining = Number(toggle.dataset.remaining || 0);
 
         if (label) {
             label.textContent = expanded
                 ? 'Réduire la liste'
-                : `Afficher les ${remaining} autres numéros`;
+                : `Afficher les  autres numéros`;
         }
 
         if (chevron) {
