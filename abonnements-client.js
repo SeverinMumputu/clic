@@ -156,12 +156,14 @@ const API_BASE_URL = String(
             return;
         }
 
-        const bloque = !etatAbonnementDisponible || Boolean(etatAbonnement.active || etatAbonnement.pending);
-        const libelleBouton = !etatAbonnementDisponible
-            ? "Vérification indisponible"
-            : bloque
-                ? "Indisponible"
-                : "Choisir cette formule";
+      const bloque = !etatAbonnementDisponible || Boolean(etatAbonnement.active || etatAbonnement.pending);
+      const libelleBouton = !etatAbonnementDisponible
+    ? "Vérification indisponible"
+    : etatAbonnement.active
+        ? "Formule déjà active"
+        : etatAbonnement.pending
+            ? "Paiement en attente"
+            : "Choisir cette formule";
 
         plans.forEach(plan => {
             const card = creerElement("article", "subscription-plan-card");
