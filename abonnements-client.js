@@ -14,7 +14,7 @@ const API_BASE_URL = String(
     const purchasePolicyBox = document.getElementById("purchase-policy-feedback");
     const submitButton = document.getElementById("submit-btn");
 
-    let etatAbonnement = { active: null, pending: null, history: [] };
+    let etatAbonnement = { active: null, pending: null, retryable: null, history: [] };
     let plansDisponibles = [];
     let offresDisponibles = [];
     let offreSelectionnee = null;
@@ -76,7 +76,7 @@ const API_BASE_URL = String(
         if (!currentBox) return;
         currentBox.replaceChildren();
 
-        const { active, pending } = etatAbonnement;
+        const { active, pending, retryable } = etatAbonnement;
 
         if (active) {
             const title = creerElement("strong", "subscription-current-title", `Formule ${active.formuleNom} active`);
@@ -88,27 +88,41 @@ const API_BASE_URL = String(
             const note = creerElement(
                 "p",
                 "subscription-current-note",
-                "Les achats multiples sont autorisés pendant cette période, sous réserve de la disponibilité de l'offre et du réseau."
+                "Les achats multiples sont autorisés pendant cette période, sous réserve de la disponibilité de l'offre et du réseau. La formule a été activée après confirmation du paiement par webhook."
             );
             currentBox.append(title, details, note);
             return;
         }
 
-        if (pending) {
-            const title = creerElement("strong", "subscription-current-title", `Demande ${pending.formuleNom} en attente de paiement`);
+        const demandeRecuperable = pending || retryable;
+        if (demandeRecuperable) {
+            const paiementEnAttente = demandeRecuperable.statut === "en_attente_paiement";
+            const title = creerElement(
+                "strong",
+                "subscription-current-title",
+                paiementEnAttente
+                    ? `Demande ${demandeRecuperable.formuleNom} en attente de paiement`
+                    : `Paiement ${demandeRecuperable.formuleNom} non abouti`
+            );
             const details = creerElement(
                 "p",
                 "subscription-current-copy",
-                `Montant : ${formaterPrix(pending.montantFC)}. Référence CLIC : ${pending.reference}.`
+                `Montant : ${formaterPrix(demandeRecuperable.montantFC)}. Référence CLIC : ${demandeRecuperable.reference}.`
             );
             const note = creerElement(
                 "p",
                 "subscription-current-note",
-                "Votre abonnement reste inactif jusqu'à la confirmation du paiement par OPTgateway. Sa durée commence uniquement après cette confirmation."
+                paiementEnAttente
+                    ? "Votre abonnement reste inactif jusqu'à la confirmation du paiement par le webhook OPTgateway. Sa durée commence uniquement après cette confirmation."
+                    : "Cette demande n'a pas activé votre formule. Vous pouvez relancer le paiement : CLIC créera une nouvelle référence OPTgateway sans attendre une ancienne notification de clôture."
             );
-            const retryButton = creerElement("button", "subscription-cancel-btn", "Reprendre le paiement");
+            const retryButton = creerElement(
+                "button",
+                "subscription-cancel-btn",
+                paiementEnAttente ? "Reprendre le paiement" : "Réessayer le paiement"
+            );
             retryButton.type = "button";
-            retryButton.dataset.subscriptionCheckout = String(pending.id);
+            retryButton.dataset.subscriptionCheckout = String(demandeRecuperable.id);
             currentBox.append(title, details, note, retryButton);
             return;
         }
@@ -148,8 +162,10 @@ const API_BASE_URL = String(
         if (!historyBox) return;
         historyBox.replaceChildren();
 
+        const demandeAffichee = etatAbonnement.pending || etatAbonnement.retryable;
         const anciens = etatAbonnement.history.filter(item =>
-            item.statut !== "actif" && item.statut !== "en_attente_paiement"
+            item.statut !== "actif" &&
+            (!demandeAffichee || Number(item.id) !== Number(demandeAffichee.id))
         );
 
         if (anciens.length === 0) {
@@ -181,6 +197,7 @@ const API_BASE_URL = String(
         etatAbonnement = {
             active: statusData.active || null,
             pending: statusData.pending || null,
+            retryable: statusData.retryable || null,
             history: Array.isArray(statusData.history) ? statusData.history : []
         };
         rendreEtatAbonnement();
@@ -251,6 +268,15 @@ const API_BASE_URL = String(
                     return true;
                 }
 
+                if (etat?.retryable && !etat?.pending) {
+                    afficherFeedback(
+                        "Le paiement n'a pas abouti. Votre formule n'est pas active ; vous pouvez relancer immédiatement le paiement avec le bouton Réessayer.",
+                        "error"
+                    );
+                    if (nettoyerURL) nettoyerParametresRetourPaiement();
+                    return false;
+                }
+
                 if (!etat?.pending) {
                     const derniere = etat?.history?.[0] || null;
                     if (derniere && ["annule", "paiement_echoue", "expire"].includes(derniere.statut)) {
@@ -271,10 +297,12 @@ const API_BASE_URL = String(
 
         const encoreEnAttente = Boolean(etatAbonnement.pending);
         afficherFeedback(
-            encoreEnAttente
-                ? "Le paiement est encore en cours de confirmation chez OPTgateway. Ne payez pas une deuxième fois : actualisez votre espace dans quelques instants."
-                : "La confirmation n'est pas encore disponible. Vérifiez l'état de votre abonnement avant toute nouvelle tentative.",
-            "info"
+            etatAbonnement.retryable && !encoreEnAttente
+                ? "Le paiement n'a pas été confirmé. Vous pouvez relancer immédiatement la tentative depuis votre espace abonnements."
+                : encoreEnAttente
+                    ? "Le paiement est encore en cours de confirmation chez OPTgateway. Ne payez pas une deuxième fois tant que cette tentative est toujours en attente."
+                    : "La confirmation n'est pas encore disponible. Actualisez l'état de votre abonnement avant toute nouvelle tentative.",
+            etatAbonnement.retryable && !encoreEnAttente ? "error" : "info"
         );
 
         if (nettoyerURL) nettoyerParametresRetourPaiement();
