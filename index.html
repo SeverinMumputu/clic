@@ -30,18 +30,19 @@
 
     <div class="header-actions">
 
-    <button
+<button
     type="button"
     id="notifications-toggle"
     class="notifications-toggle"
     aria-label="Ouvrir les notifications"
     aria-controls="notifications-center"
     aria-expanded="false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
-        <path d="M10 21h4"/>
-    </svg>
+
+    <img
+        src="notification.png"
+        alt=""
+        aria-hidden="true">
+
     <span id="notifications-badge" class="notifications-badge" hidden>0</span>
 </button>
         
@@ -75,8 +76,8 @@
     hidden>
     <header class="notifications-center-header">
         <div class="notifications-center-heading">
-            <p class="notifications-eyebrow">ESPACE PERSONNEL</p>
-            <h2>Notifications</h2>
+            <p class="notifications-eyebrow"></p>
+            <h2>Centre des notifications</h2>
             <p>Vos messages importants, réunis au même endroit.</p>
         </div>
         <button type="button" id="notifications-center-close" class="notifications-close"

@@ -11,22 +11,22 @@
     align-items: center;
     justify-content: center;
     padding: 0;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 50%;
-    background: rgba(255,255,255,.08);
+    
     color: #fff;
     cursor: pointer;
     transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
 }
 
-.notifications-toggle:hover,
-.notifications-toggle[aria-expanded="true"] {
-    border-color: rgba(255,255,255,.34);
-    background: rgba(255,255,255,.16);
-}
+
 
 .notifications-toggle:active { transform: scale(.96); }
-.notifications-toggle svg { width: 21px; height: 21px; }
+.notifications-toggle img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
 
 .notifications-badge {
     position: absolute;
