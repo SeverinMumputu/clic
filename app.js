@@ -962,6 +962,48 @@ if (deleteSavedBeneficiaryBtn) {
 
 }
 
+/* =========================================
+   CLIC — ANNÉE DU COPYRIGHT AUTOMATIQUE
+   ========================================= */
+
+(() => {
+    const yearElement = document.getElementById('copyright-year');
+
+    if (!yearElement) return;
+
+    let yearUpdateTimer;
+
+    function updateCopyrightYear() {
+        const now = new Date();
+
+        // Afficher automatiquement l'année actuelle.
+        yearElement.textContent = now.getFullYear();
+
+        // Programmer une nouvelle actualisation au changement d'année.
+        const nextYear = new Date(
+            now.getFullYear() + 1,
+            0, 1, 0, 0, 0, 0
+        );
+
+        clearTimeout(yearUpdateTimer);
+
+        yearUpdateTimer = setTimeout(
+            updateCopyrightYear,
+            nextYear.getTime() - now.getTime() + 1000
+        );
+    }
+
+    updateCopyrightYear();
+
+    // Actualiser également au retour sur l'onglet.
+    window.addEventListener('focus', updateCopyrightYear);
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+            updateCopyrightYear();
+        }
+    });
+})();
 
 
 // Affichage initial du cache ; la version synchronisée MySQL est chargée
