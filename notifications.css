@@ -207,7 +207,14 @@
     color: #253A5A;
 }
 
-.notifications-category-icon svg { width: 22px; height: 22px; }
+.notifications-category-icon img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
 .notifications-category-card[data-category="alerte"] .notifications-category-icon { background: #FFF0EE; color: #B64D43; }
 .notifications-category-card[data-category="rappel"] .notifications-category-icon { background: #FFF6E7; color: #A86B12; }
 .notifications-category-card[data-category="confirmation"] .notifications-category-icon { background: #EAF6EF; color: #238157; }

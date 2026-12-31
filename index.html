@@ -85,39 +85,65 @@
     </header>
 
     <div class="notifications-center-content">
-        <div class="notifications-category-grid">
-            <button type="button" class="notifications-category-card" data-notification-category="alerte">
-                <span class="notifications-category-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.8 19a1.3 1.3 0 0 0 1.1 2h16.2a1.3 1.3 0 0 0 1.1-2L12 3Z"/><path d="M12 9v4.5M12 17h.01"/></svg>
-                </span>
-                <span class="notifications-category-count" data-category-count="alerte" hidden>0</span>
-                <span><span class="notifications-category-label">Alertes</span><span class="notifications-category-description">Avertissements et opérations non abouties</span></span>
-            </button>
+       <div class="notifications-category-grid">
 
-            <button type="button" class="notifications-category-card" data-notification-category="rappel">
-                <span class="notifications-category-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-                </span>
-                <span class="notifications-category-count" data-category-count="rappel" hidden>0</span>
-                <span><span class="notifications-category-label">Rappels</span><span class="notifications-category-description">Échéances et règles d’achat</span></span>
-            </button>
+    <!-- ALERTES -->
+    <button type="button" class="notifications-category-card" data-notification-category="alerte">
+        <span class="notifications-category-icon" aria-hidden="true">
+            <img src="warning (1).png" alt="">
+        </span>
 
-            <button type="button" class="notifications-category-card" data-notification-category="confirmation">
-                <span class="notifications-category-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16.5 9"/></svg>
-                </span>
-                <span class="notifications-category-count" data-category-count="confirmation" hidden>0</span>
-                <span><span class="notifications-category-label">Confirmations</span><span class="notifications-category-description">Paiements et achats confirmés</span></span>
-            </button>
+        <span class="notifications-category-count" data-category-count="alerte" hidden>0</span>
 
-            <button type="button" class="notifications-category-card" data-notification-category="information">
-                <span class="notifications-category-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-                </span>
-                <span class="notifications-category-count" data-category-count="information" hidden>0</span>
-                <span><span class="notifications-category-label">Informations</span><span class="notifications-category-description">Nouveautés et actualités CLIC</span></span>
-            </button>
-        </div>
+        <span>
+            <span class="notifications-category-label">Alertes</span>
+            <span class="notifications-category-description">Avertissements et opérations non abouties</span>
+        </span>
+    </button>
+
+    <!-- RAPPELS -->
+    <button type="button" class="notifications-category-card" data-notification-category="rappel">
+        <span class="notifications-category-icon" aria-hidden="true">
+            <img src="clock.png" alt="">
+        </span>
+
+        <span class="notifications-category-count" data-category-count="rappel" hidden>0</span>
+
+        <span>
+            <span class="notifications-category-label">Rappels</span>
+            <span class="notifications-category-description">Échéances et règles d’achat</span>
+        </span>
+    </button>
+
+    <!-- CONFIRMATIONS -->
+    <button type="button" class="notifications-category-card" data-notification-category="confirmation">
+        <span class="notifications-category-icon" aria-hidden="true">
+            <img src="confirm.png" alt="">
+        </span>
+
+        <span class="notifications-category-count" data-category-count="confirmation" hidden>0</span>
+
+        <span>
+            <span class="notifications-category-label">Confirmations</span>
+            <span class="notifications-category-description">Paiements et achats confirmés</span>
+        </span>
+    </button>
+
+    <!-- INFORMATIONS -->
+    <button type="button" class="notifications-category-card" data-notification-category="information">
+        <span class="notifications-category-icon" aria-hidden="true">
+            <img src="info.png" alt="">
+        </span>
+
+        <span class="notifications-category-count" data-category-count="information" hidden>0</span>
+
+        <span>
+            <span class="notifications-category-label">Informations</span>
+            <span class="notifications-category-description">Nouveautés et actualités CLIC</span>
+        </span>
+    </button>
+
+</div>
         <p id="notifications-center-status" class="notifications-center-status" role="status" aria-live="polite">Chargement de vos notifications…</p>
     </div>
 </aside>
